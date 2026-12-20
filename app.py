@@ -19,7 +19,7 @@ CLASS_NAMES = [
 def load_model():
     model = torchvision.models.resnet18(weights=None)
     model.fc = nn.Linear(512, 8)
-    state_dict = torch.load("bloodmnist_resnet18.pth", map_location="cpu")
+    state_dict = torch.load("bloodmnist_resnet18(1).pth", map_location="cpu")
     state_dict = {k: v.float() for k, v in state_dict.items()}
     model.load_state_dict(state_dict)
     model.eval()
